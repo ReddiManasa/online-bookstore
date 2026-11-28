@@ -7,6 +7,7 @@ import com.bookstore.entity.CartItem;
 import com.bookstore.service.CartService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/cart")
 public class CartController {
 

@@ -7,6 +7,7 @@ import com.bookstore.entity.User;
 import com.bookstore.service.UserService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/users")
 public class UserController {
 

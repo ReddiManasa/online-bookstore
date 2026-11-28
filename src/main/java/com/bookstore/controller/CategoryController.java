@@ -7,6 +7,7 @@ import com.bookstore.entity.Category;
 import com.bookstore.service.CategoryService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/categories")
 public class CategoryController {
 

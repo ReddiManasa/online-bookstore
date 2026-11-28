@@ -7,6 +7,7 @@ import com.bookstore.entity.Order;
 import com.bookstore.service.OrderService;
 
 @RestController
+@CrossOrigin(origins = "http://localhost:5173")
 @RequestMapping("/api/orders")
 public class OrderController {
 
