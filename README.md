@@ -1,27 +1,39 @@
-# Online Book Store (REST API)
+# Online Book Store (Full Stack)
 
-A backend e-commerce application for an online book store, built with Spring Boot, Java and MySQL. It follows a layered architecture (entity, repository, service, controller).
+A full stack e-commerce application with a React frontend, a Spring Boot REST API and a MySQL database.
+
+## Project Structure
+- `src/` — Spring Boot backend (entity, repository, service, controller)
+- `bookstore-frontend/` — React frontend (Vite)
+- `postman/` — Postman collection for the APIs
 
 ## Features
-- Browse, search and manage books and categories
+- Browse and search books
 - User registration and login with CUSTOMER and ADMIN roles
-- Admin-only book management (add, update, delete)
-- Shopping cart: add, view, remove and clear items with a stock check
-- Place orders from the cart with automatic stock reduction (transactional)
+- Admin panel to add, edit and delete books and categories
+- Shopping cart with a stock check
+- Place orders with automatic stock reduction (transactional)
 - Order history per user
-- Global exception handling with clear error responses
+- Global exception handling with clear error messages
 
 ## Tech Stack
-Java, Spring Boot, Spring Data JPA (Hibernate), MySQL, Lombok, Maven, Postman
+React (Vite), Axios, React Router, Java, Spring Boot, Spring Data JPA (Hibernate), MySQL, Lombok, Maven, Postman
 
-## Setup
+## Run the Backend
 1. Create the database:
    ```sql
    CREATE DATABASE onlinebookstore_db;
    ```
 2. Copy `application.properties.example` to `src/main/resources/application.properties` and set your MySQL username and password.
-3. Run `BookStoreApplication`. The app starts on `http://localhost:8080` and creates the tables automatically.
-4. Import `postman/Bookstore-API.postman_collection.json` into Postman to test the APIs.
+3. Run `BookStoreApplication`. It starts on `http://localhost:8080` and creates the tables automatically.
+
+## Run the Frontend
+```
+cd bookstore-frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173` (the backend must be running).
 
 ## API Endpoints
 
@@ -33,6 +45,8 @@ Java, Spring Boot, Spring Data JPA (Hibernate), MySQL, Lombok, Maven, Postman
 | Users | POST | `/api/users/register`, `/api/users/login` |
 | Cart | POST / GET / DELETE | `/api/cart/add`, `/api/cart/{userId}`, `/api/cart/item/{itemId}`, `/api/cart/clear/{userId}` |
 | Orders | POST / GET | `/api/orders/place/{userId}`, `/api/orders/user/{userId}`, `/api/orders/{id}` |
+
+Import `postman/Bookstore-API.postman_collection.json` into Postman to test the APIs.
 
 ## Future Improvements
 - Spring Security with JWT authentication
